@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>توقيع الملفات</title>
+<meta name="claude:search" content="Arabic right-to-left tool for signing files. A person opens an image, PDF, Word or Excel file, adds a photo of a signature or stamp (or draws one), removes its paper background, drags, resizes and rotates it on any page, then downloads a signed PDF or PNG. Ink-blue ground with white paper pages. Also known as an e-signature tool, PDF signer or document signer.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="توقيع الملفات"><meta name="theme-color" content="#1a35ab">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#2447d6,#101c5c);--deep:light-dark(#1a35ab,#0b1444);--on:#fff;--card:light-dark(#fff,#19266e);--ink:light-dark(#0f1a4a,#eef1ff);--soft:light-dark(#e6ebff,#2a3a92);--act:#ffd84a;--actink:#14205c;--bad:light-dark(#b3123b,#ff9db2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--on);font:400 16px/1.6 Alexandria,"Noto Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+button,.btn{font-family:inherit;font-size:16px;font-weight:500;line-height:1.2;min-height:46px;padding:10px 18px;border:0;border-radius:10px;background:var(--soft);color:var(--ink);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.main{background:var(--act);color:var(--actink);font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+input[type=file]:focus-visible+*{outline:3px solid var(--act);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#start{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,5vw,72px);max-width:1160px;margin:auto;padding:calc(28px + env(safe-area-inset-top,0px)) max(5vw,18px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(5vw,18px,env(safe-area-inset-left,0px))}
+#start h1{font-size:clamp(32px,5.4vw,52px);line-height:1.2;margin:0 0 12px}
+#start p{margin:0 0 22px;max-width:34em}
+#start .main{font-size:19px;padding:16px 30px}
+#start small{display:block;margin-top:18px;font-size:14px;opacity:.9}
+#drop{display:block;cursor:pointer;position:relative}
+#drop svg{display:block;width:100%;max-height:74vh;overflow:visible}
+.over #drop svg{transform:scale(1.03)}
+@media(max-width:700px){#start{grid-template-columns:minmax(0,1fr);align-content:center;gap:18px}#drop{order:-1}#drop svg{max-height:40vh}}
+</style>
+<main id="start">
+ <div>
+  <h1>وقّع ملفك</h1>
+  <p>افتح صورة أو PDF أو Word أو Excel، ضع صورة توقيعك في المكان الذي تريده، ثم نزّل الملف موقّعاً.</p>
+  <label><input type="file" id="file" accept="image/*,.pdf,.docx,.doc,.xlsx,.xlsm,.xls,.csv"><span class="btn main">اختر ملفاً</span></label>
+  <small>الملف والتوقيع يبقيان على جهازك ولا يُرفعان إلى أي خادم.</small>
+ </div>
+ <label for="file" id="drop" aria-hidden="true">
+  <svg viewBox="0 0 440 500">
+   <path d="M62 44 372 20l34 440L96 484z" fill="var(--deep)"/>
+   <path d="M40 24h300l50 50v390H40z" fill="#fff"/><path d="M340 24v50h50z" fill="#c5d0ff"/>
+   <g fill="#d9e0fb"><rect x="190" y="104" width="160" height="16" rx="3" fill="#8ea2f2"/><rect x="80" y="146" width="270" height="9" rx="3"/><rect x="80" y="170" width="270" height="9" rx="3"/><rect x="130" y="194" width="220" height="9" rx="3"/><rect x="80" y="236" width="270" height="9" rx="3"/><rect x="80" y="260" width="270" height="9" rx="3"/><rect x="200" y="284" width="150" height="9" rx="3"/></g>
+   <path d="M76 412h180" stroke="#14205c" stroke-width="2"/>
+   <path d="M88 392c22-46 44-70 50-54 7 20-34 62-22 62 14 0 26-46 40-44 10 2-8 36 4 36 12 0 16-28 26-26 8 2-2 22 8 22 14 0 20-40 34-38 12 2-8 34 6 36 16 2 34-16 62-34" fill="none" stroke="#2447d6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+   <g transform="translate(300 350) rotate(38)"><rect x="-9" y="-128" width="24" height="104" rx="5" fill="#ffd84a"/><rect x="5" y="-128" width="10" height="104" rx="5" fill="#e0b41f"/><path d="M-9-24h24L3 6z" fill="#14205c"/></g>
+  </svg>
+ </label>
+</main>
+
+<style>
+#bar{position:sticky;top:0;z-index:20;background:var(--deep);display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,2vw,env(safe-area-inset-right,0px)) 8px max(12px,2vw,env(safe-area-inset-left,0px));flex-wrap:wrap}
+#name{flex:1 1 110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+#bar button,#bar .btn{padding:8px 14px}
+.zoom{display:flex}.zoom button{width:46px;font-size:22px;border-radius:0;padding:0!important}.zoom button:first-child{border-radius:0 10px 10px 0}.zoom button:last-child{border-radius:10px 0 0 10px}
+#note{margin:0;padding:10px max(16px,2vw);background:#fff;color:#0f1a4a;font-size:14px}
+#pages{overflow-x:auto;padding:18px 14px 210px}
+#stack{margin:auto;display:grid;gap:20px;direction:ltr}
+.pg{position:relative;background:#fff;box-shadow:8px 8px 0 var(--deep)}
+.pg>canvas{position:absolute;inset:0;width:100%;height:100%}
+.num{position:absolute;bottom:6px;right:8px;font-size:13px;line-height:1;color:#0f1a4a;background:#e6ebff;padding:5px 8px;border-radius:6px;pointer-events:none}
+.sig{position:absolute;touch-action:none;cursor:move;user-select:none;-webkit-user-select:none}
+.sig{-webkit-touch-callout:none}.sig img{width:100%;height:100%;display:block;pointer-events:none}
+.sig i{display:none}
+.sig.on{outline:2px dashed #2447d6;outline-offset:3px;z-index:3}
+.sig.on i{display:grid;place-items:center;position:absolute;width:40px;height:40px;touch-action:none}
+.sig i::before{content:"";width:20px;height:20px;border-radius:50%;background:#ffd84a;border:3px solid #14205c}
+.sig .rs{right:-23px;bottom:-23px;cursor:nwse-resize}.sig .ro{left:calc(50% - 20px);top:-48px;cursor:grab}
+.sig .ro::before{background:#fff}
+#tray{position:fixed;inset:auto 0 0;z-index:25;background:var(--card);color:var(--ink);padding:10px max(12px,2vw) calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -5px 0 var(--deep)}
+#tray>div{max-width:980px;margin:auto}
+#hint{font-size:14px;margin:0 0 8px}
+#lib{display:flex;gap:10px;overflow-x:auto;padding:3px}
+#lib>*{flex:none}
+.th{position:relative}.th>button:first-child{width:112px;height:64px;background:#fff;border:2px solid #8ea2f2;padding:5px}
+.th img{max-width:100%;max-height:100%}
+.th .x{position:absolute;top:0;left:0;min-height:0;width:28px;height:28px;padding:0;border-radius:8px 0 8px 0;font-size:18px;background:#14205c;color:#fff}
+#add{height:64px}
+#acts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}#acts button{padding:8px 14px;min-height:44px;font-size:15px}
+#del{color:var(--bad)}
+</style>
+<section id="edit" hidden>
+ <div id="bar"><span id="name"></span>
+  <span class="zoom"><button id="zi" aria-label="تكبير العرض">+</button><button id="zo" aria-label="تصغير العرض">−</button></span>
+  <button id="undo" disabled>تراجع</button>
+  <label for="file" class="btn">ملف آخر</label>
+  <button id="png" hidden>تنزيل صورة</button>
+  <button id="pdf" class="main">تنزيل PDF</button>
+ </div>
+ <p id="note" hidden></p>
+ <div id="pages"><div id="stack"></div></div>
+ <div id="tray"><div>
+  <p id="hint"></p>
+  <div id="acts" hidden><button id="dup">نسخة ثانية</button><button id="all">على كل الصفحات</button><button id="del">حذف</button><button id="ok">تم</button></div>
+  <div id="lib"></div>
+ </div></div>
+</section>
+
+<style>
+dialog{border:0;border-radius:16px;padding:20px;width:min(520px,calc(100vw - 24px));background:var(--card);color:var(--ink);max-height:94vh;overflow:auto}
+dialog::backdrop{background:#0b1444cc}
+dialog h2{margin:0 0 14px;font-size:22px;line-height:1.3}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.row>*{flex:1 1 130px}
+#view,#pad{display:block;width:100%;height:210px;background:#fff;border:2px dashed #8ea2f2;border-radius:10px}
+#pad{touch-action:none;cursor:crosshair}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:8px}.chk input{width:22px;height:22px;accent-color:#2447d6}
+#str{width:100%;height:36px;accent-color:#2447d6}
+#msg{position:fixed;inset:0;z-index:60;background:#0b1444d9;color:#fff;display:grid;place-items:center;text-align:center;padding:24px;font-size:19px}
+#msg button{margin-top:16px}
+</style>
+<dialog id="dlg" aria-labelledby="dt">
+ <h2 id="dt">إضافة توقيع أو ختم</h2>
+ <div id="pick">
+  <canvas id="pad" aria-label="مساحة الرسم" hidden></canvas>
+  <p id="tip" style="margin:0">صوّر توقيعك على ورقة بيضاء، وسنزيل لون الورقة تلقائياً.</p>
+  <div class="row"><label id="imgl"><input type="file" id="simg" accept="image/*"><span class="btn main" style="width:100%">اختر صورة التوقيع</span></label><button id="draw">ارسم بإصبعك</button><button id="wipe" hidden>مسح</button><button id="done" class="main" hidden>التالي</button></div>
+ </div>
+ <div id="tune" hidden>
+  <canvas id="view" aria-label="معاينة التوقيع"></canvas>
+  <label class="chk"><input type="checkbox" id="rm" checked>إزالة خلفية الورقة</label>
+  <label id="strl">درجة الإزالة<input type="range" id="str" min="0" max="100" value="45"></label>
+  <div class="row"><button id="use" class="main">استخدم التوقيع</button></div>
+ </div>
+ <div class="row"><button id="cancel">إلغاء</button></div>
+</dialog>
+<div id="msg" role="status" hidden><div><span id="mt"></span><br><button id="mb" hidden>حسناً</button></div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),N='https://cdn.jsdelivr.net/npm/';
+const LIB={pdfjs:['pdfjsLib',N+'pdfjs-dist@3.11.174/build/pdf.min.js'],pdflib:['PDFLib',N+'pdf-lib@1.17.1/dist/pdf-lib.min.js'],zip:['JSZip',N+'jszip@3.10.1/dist/jszip.min.js'],docx:['docx',N+'docx-preview@0.3.5/dist/docx-preview.min.js'],xl:['ExcelJS',N+'exceljs@4.4.0/dist/exceljs.min.js'],sheet:['XLSX',N+'xlsx@0.18.5/dist/xlsx.full.min.js']};
+const loading={};
+const need=k=>loading[k]??=new Promise((ok,no)=>{const[g,u]=LIB[k];if(window[g])return ok(window[g]);const s=document.createElement('script');s.src=u;s.onload=()=>ok(window[g]);s.onerror=()=>{delete loading[k];no(new Error('NET'))};document.head.append(s)});
+class Say extends Error{}
+const busy=t=>{$('msg').hidden=!t;$('mt').textContent=t||'';$('mb').hidden=true};
+const tell=t=>{busy(t);$('mb').hidden=false;$('mb').focus()};
+$('mb').onclick=()=>busy('');
+const tick=()=>new Promise(r=>setTimeout(r,30));
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=()=>no(new Say('تعذّر فتح هذه الصورة. جرّب حفظها بصيغة JPG أو PNG.'));i.src=src});
+const blobOf=(c,t,q)=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('canvas')),t,q));
+
+let doc=null,items=[],hist=[],sel=null,zoom=1,sigs=[],nid=1,io=null;
+// doc: {name,kind,pages:[{w,h,draw(ctx,scale)}],bytes?}
+
+/* ---------- readers ---------- */
+async function readImage(f){
+  const u=URL.createObjectURL(f),im=await loadImg(u),w=im.naturalWidth||800,h=im.naturalHeight||800;
+  return{pages:[{w,h,draw:async(x,s)=>x.drawImage(im,0,0,w*s,h*s)}]};
+}
+async function readPdf(f){
+  const L=await need('pdfjs');L.GlobalWorkerOptions.workerSrc=N+'pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+  const bytes=new Uint8Array(await f.arrayBuffer());let d;
+  try{d=await L.getDocument({data:bytes.slice(),isEvalSupported:false}).promise}catch(e){throw new Say(e.name=='PasswordException'?'هذا الملف محمي بكلمة مرور. أزل الحماية ثم افتحه من جديد.':'تعذّر فتح ملف PDF، قد يكون تالفاً.')}
+  const pages=[];
+  for(let i=1;i<=d.numPages;i++){const p=await d.getPage(i),v=p.getViewport({scale:1});
+    pages.push({w:v.width,h:v.height,pt:1,rot:p.rotate,vp:v,draw:(x,s)=>p.render({canvasContext:x,viewport:p.getViewport({scale:s})}).promise})}
+  return{pages,bytes};
+}
+// Shadow root: this page's own CSS can't touch the document being measured.
+function stage(){const h=document.createElement('div');h.style.cssText='position:absolute;left:-30000px;top:0;visibility:hidden';document.body.append(h);
+  const r=h.attachShadow({mode:'open'});r.innerHTML='<style>:host{all:initial;direction:ltr;position:absolute!important;left:-30000px!important;top:0;visibility:hidden}</style>';return{h,r}}
+const BASE='direction:ltr;font-family:Arial,"Noto Naskh Arabic","Noto Sans Arabic",sans-serif;font-size:16px;line-height:normal;color:#000;text-align:start;';
+async function toPages(el,css,pageH,area){
+  await Promise.all([...el.querySelectorAll('img')].map(i=>i.decode?.().catch(()=>{})));
+  // Pin line and paragraph heights, so the drawn page matches these measurements in every browser.
+  const pin=[...el.querySelectorAll('p')].filter(p=>p.textContent.trim()&&!p.querySelector('img,svg,p')).map(p=>{const c=getComputedStyle(p),h=p.getBoundingClientRect().height,g=document.createRange();g.selectNodeContents(p);
+    let n=0,end=-1e9;for(const q of[...g.getClientRects()].filter(q=>q.height>1).sort((a,b)=>a.top-b.top)){const m=(q.top+q.bottom)/2;if(m>end){n++;end=q.bottom}}return[p,h,n?(h-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom)-parseFloat(c.borderTopWidth)-parseFloat(c.borderBottomWidth))/n:0]});
+  for(const[p,h,l]of pin){p.style.boxSizing='border-box';p.style.height=h+'px';if(l>4){p.style.lineHeight=l+'px';p.querySelectorAll('span,a').forEach(e=>e.style.lineHeight='inherit')}}
+  const R=el.getBoundingClientRect(),W=Math.ceil(R.width),H=Math.ceil(R.height),A=(area||el).getBoundingClientRect();
+  const top=A.top-R.top,bot=area?Math.max(0,parseFloat(getComputedStyle(el).paddingBottom)||0):0;
+  let cuts=[];
+  if(H>pageH+3){
+    const room=Math.max(pageH*.4,pageH-top-bot),end=area?Math.min(H,Math.max(...[...area.children].map(c=>c.getBoundingClientRect().bottom-R.top),top)):H-top,bx=[];
+    const add=q=>{if(q.height>1&&q.height<room*.9)bx.push([q.top-R.top,q.bottom-R.top])};
+    const tw=document.createTreeWalker(area||el,NodeFilter.SHOW_TEXT),g=document.createRange();
+    while(tw.nextNode())if(tw.currentNode.data.trim()){g.selectNodeContents(tw.currentNode);for(const q of g.getClientRects())add(q)}
+    (area||el).querySelectorAll('img,svg,tr').forEach(e=>add(e.getBoundingClientRect()));
+    (area||el).querySelectorAll('p').forEach(e=>{const q=e.getBoundingClientRect();if(q.height<90)add(q)});
+    bx.sort((a,b)=>b[0]-a[0]);
+    let y=top;while(y<end-2){let c=y+room;if(c<end){for(const[a,b]of bx)if(a<c-.5&&b>c+.5&&a>y+room*.35)c=a;c=Math.max(c-3,...bx.filter(q=>q[1]<=c+.5&&q[1]>c-60).map(q=>q[1]))}else c=end;cuts.push([y,c]);y=c}
+  }
+  const node=el.cloneNode(true);node.style.margin='0';node.style.position='static';
+  // Pictures are painted on the canvas directly: Safari skips pictures nested inside an SVG image.
+  const pics=[],twin=node.querySelectorAll('img');
+  [...el.querySelectorAll('img')].forEach((i,n)=>{const q=i.getBoundingClientRect(),c=getComputedStyle(i);if(!i.naturalWidth||c.transform!='none'||c.clipPath!='none')return;
+    pics.push({i,x:q.left-R.left,y:q.top-R.top,w:q.width,h:q.height});const t=twin[n];t.style.width=q.width+'px';t.style.height=q.height+'px';t.style.visibility='hidden';t.src='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='});
+  const ser=e=>new XMLSerializer().serializeToString(e).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,''),body=ser(node),styles=css.map(ser).join(''),K=2,over=!css.length;
+  // One SVG per page, scaled with CSS. Safari ignores viewBox scaling and source cropping for HTML inside SVG.
+  const page=(h,parts)=>{let im,at=0,html='';
+    for(const[sy,ph,to]of parts){if(ph<=0)continue;html+=`<div style="height:${ph}px;margin-top:${to-at}px;overflow:hidden"><div style="display:flow-root"><div style="margin-top:${-sy}px;${BASE.replace(/"/g,'&quot;')}width:${W}px">${body}</div></div></div>`;at=to+ph}
+    const get=()=>im??=loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W*K}" height="${h*K}"><foreignObject x="0" y="0" width="${W*K}" height="${h*K}"><div xmlns="http://www.w3.org/1999/xhtml" style="direction:ltr;width:${W}px;height:${h}px;transform:scale(${K});transform-origin:0 0">${styles}<div style="display:flow-root">${html}</div></div></foreignObject></svg>`));
+    const paintPics=(x,s)=>{for(const[sy,ph,to]of parts){if(ph<=0)continue;x.save();x.beginPath();x.rect(0,to*s,W*s,ph*s);x.clip();for(const p of pics)if(p.y<sy+ph&&p.y+p.h>sy)x.drawImage(p.i,p.x*s,(p.y-sy+to)*s,p.w*s,p.h*s);x.restore()}};
+    return{w:W,h,draw:async(x,s)=>{const i=await get();if(!over)paintPics(x,s);x.drawImage(i,0,0,W*s,h*s);if(over)paintPics(x,s)}}};
+  if(!cuts.length)return[page(Math.max(H,pageH),[[0,H,0]])];
+  return cuts.map(([a,b])=>page(pageH,[[0,a>top?top-6:top,0],[a,b-a,top],[H-bot,bot,pageH-bot]]));
+}
+// docx-preview ignores right-to-left paragraphs and tables. Mark them with bookmarks before
+// rendering, and turn their alignment (which Word stores mirrored) into the visual side.
+async function markRtl(f){
+  const Z=await(await need('zip')).loadAsync(await f.arrayBuffer()),W='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+  const P=async n=>new DOMParser().parseFromString(await Z.file(n).async('string'),'application/xml'),kid=(e,n)=>e&&[...e.children].find(c=>c.localName==n&&c.namespaceURI==W),val=e=>e?.getAttributeNS(W,'val'),on=e=>e?!/^(0|false|off)$/.test(val(e)||''):undefined;
+  const st={};let base,dft;
+  if(Z.file('word/styles.xml')){const d=await P('word/styles.xml');for(const s of d.getElementsByTagNameNS(W,'style')){const id=s.getAttributeNS(W,'styleId');st[id]={p:kid(s,'pPr'),up:val(kid(s,'basedOn'))};if(s.getAttributeNS(W,'type')=='paragraph'&&/^(1|true|on)$/.test(s.getAttributeNS(W,'default')||''))base=id}
+    dft=kid(kid(d.getElementsByTagNameNS(W,'docDefaults')[0],'pPrDefault'),'pPr')}
+  const look=(pr,n)=>{let e=kid(pr,n),id=val(kid(pr,'pStyle'))||base,i=0;while(!e&&st[id]&&i++<20){e=kid(st[id].p,n);id=st[id].up}return e||kid(dft,n)};
+  let k=0;
+  for(const n of Object.keys(Z.files).filter(n=>/^word\/(document|header\d*|footer\d*|footnotes|endnotes)\.xml$/.test(n))){
+    const d=await P(n);if(d.querySelector('parsererror'))continue;
+    const flag=(p,t)=>{const b=d.createElementNS(W,'w:bookmarkStart'),e=d.createElementNS(W,'w:bookmarkEnd');b.setAttributeNS(W,'w:id',String(900000+k));b.setAttributeNS(W,'w:name',t+k);e.setAttributeNS(W,'w:id',String(900000+k++));const pr=kid(p,'pPr');pr?pr.after(b,e):p.prepend(b,e)};
+    for(const p of[...d.getElementsByTagNameNS(W,'p')]){let pr=kid(p,'pPr');if(!on(look(pr,'bidi')))continue;
+      const j=val(look(pr,'jc'))||'left',v={left:'right',start:'right',right:'left',end:'left'}[j]||j;
+      if(!pr){pr=d.createElementNS(W,'w:pPr');p.prepend(pr)}let q=kid(pr,'jc');if(!q){q=d.createElementNS(W,'w:jc');pr.append(q)}q.setAttributeNS(W,'w:val',v);flag(p,'rtlp_')}
+    for(const t of d.getElementsByTagNameNS(W,'tbl'))if(on(kid(kid(t,'tblPr'),'bidiVisual'))){const p=t.getElementsByTagNameNS(W,'p')[0];p&&flag(p,'rtlt_')}
+    Z.file(n,new XMLSerializer().serializeToString(d));
+  }
+  return Z.generateAsync({type:'arraybuffer'});
+}
+async function readDocx(f){
+  await need('zip');const D=await need('docx'),{h,r}=stage(),st=document.createElement('div'),b=document.createElement('div');b.setAttribute('style',BASE);r.append(st,b);
+  try{
+    try{await D.renderAsync(await markRtl(f).catch(e=>(console.warn(e),f.arrayBuffer())),b,st,{inWrapper:false,useBase64URL:true,ignoreLastRenderedPageBreak:false,renderAltChunks:false,renderComments:false,experimental:true})}catch(e){throw new Say('تعذّر فتح ملف Word. تأكد أنه بصيغة docx وغير محمي بكلمة مرور.')}
+    await new Promise(q=>setTimeout(q,600));
+    const css=[...st.querySelectorAll('style'),...b.querySelectorAll('style')],pages=[];
+    b.querySelectorAll('script,iframe').forEach(e=>e.remove());
+    b.querySelectorAll('[id^=rtlp_]').forEach(e=>{const p=e.closest('p');if(p)p.style.direction='rtl';e.remove()});
+    b.querySelectorAll('[id^=rtlt_]').forEach(e=>{const t=e.closest('table');if(t)t.style.direction='rtl';e.remove()});
+    for(const s of b.querySelectorAll('section')){s.style.boxShadow='none';if(!s.style.backgroundColor)s.style.background='transparent';s.style.margin='0';s.style.boxSizing='border-box';
+      const ph=parseFloat(getComputedStyle(s).minHeight)||s.getBoundingClientRect().width*1.414;
+      pages.push(...await toPages(s,css.filter(c=>!s.contains(c)),Math.round(ph),s.querySelector('article')))}
+    if(!pages.length)throw new Say('ملف Word فارغ.');
+    return{pages,flow:'Word'};
+  }finally{h.remove()}
+}
+const THEME=['FFFFFF','000000','E7E6E6','44546A','4472C4','ED7D31','A5A5A5','FFC000','5B9BD5','70AD47'];
+function colour(c){if(!c)return'';let h=c.argb?String(c.argb).slice(-6):c.theme!=null?THEME[c.theme]:'';if(!/^[0-9a-f]{6}$/i.test(h||''))return'';
+  const t=c.tint||0;if(t)h=[0,2,4].map(i=>{let v=parseInt(h.substr(i,2),16);v=t<0?v*(1+t):v+(255-v)*t;return Math.round(v).toString(16).padStart(2,'0')}).join('');return'#'+h}
+const colNo=s=>[...s].reduce((n,c)=>n*26+c.charCodeAt(0)-64,0);
+// ExcelJS fails on absolute links between a file's parts. Make them relative, or drop the drawings as a last resort.
+async function tidy(buf,drop){
+  const Z=await(await need('zip')).loadAsync(buf);
+  for(const n of Object.keys(Z.files).filter(n=>/^xl\/(worksheets|drawings)\/_rels\/.*\.rels$/.test(n))){let t=await Z.file(n).async('string');t=t.replace(/Target="\/xl\//g,'Target="../');if(drop)t=t.replace(/<Relationship\b[^>]*(drawing|comments|table)[^>]*?(\/>|>\s*<\/Relationship>)/gi,'');Z.file(n,t)}
+  if(drop)Z.remove('xl/drawings');
+  else for(const n of Object.keys(Z.files).filter(n=>/^xl\/drawings\/[^/]+\.xml$/.test(n))){const t=await Z.file(n).async('string');if(t.includes('<xdr:wsDr'))continue;
+    // It also only knows the usual prefixes, which some programs leave out.
+    const d=new DOMParser().parseFromString(t,'application/xml'),A='http://schemas.openxmlformats.org/drawingml/2006/',o=document.implementation.createDocument(null,null),pre=u=>u==A+'spreadsheetDrawing'?'xdr:':u==A+'main'?'a:':u==A+'chart'?'c:':'';
+    const copy=e=>{const c=o.createElementNS(e.namespaceURI,pre(e.namespaceURI)+e.localName);for(const a of e.attributes)if(!a.name.startsWith('xmlns'))a.namespaceURI?c.setAttributeNS(a.namespaceURI,a.localName=='embed'||a.localName=='id'||a.localName=='link'?'r:'+a.localName:a.name,a.value):c.setAttribute(a.name,a.value);for(const k of e.childNodes)c.append(k.nodeType==1?copy(k):o.createTextNode(k.data||''));return c};
+    o.append(copy(d.documentElement));Z.file(n,new XMLSerializer().serializeToString(o))}
+  if(drop)for(const n of Object.keys(Z.files).filter(n=>/^xl\/worksheets\/[^/]+\.xml$/.test(n)))Z.file(n,(await Z.file(n).async('string')).replace(/<(drawing|legacyDrawing|legacyDrawingHF|picture)\b[^>]*?\/>/g,'').replace(/<tableParts\b[\s\S]*?(<\/tableParts>|\/>)/g,''));
+  return Z.generateAsync({type:'arraybuffer'});
+}
+async function readSheet(f,ext){
+  const X=await need('sheet'),E=await need('xl');let buf=await f.arrayBuffer(),book;
+  try{
+    if(ext=='csv'){let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch{t=new TextDecoder('windows-1256').decode(buf)}book=X.read(t,{type:'string'})}
+    else book=X.read(buf,{type:'array',cellNF:true});
+    if(ext=='csv'||ext=='xls')buf=X.write(book,{type:'array',bookType:'xlsx'});
+  }catch{throw new Say('تعذّر فتح ملف Excel. تأكد أنه غير تالف وغير محمي بكلمة مرور.')}
+  let wb=new E.Workbook;try{await wb.xlsx.load(await tidy(buf,false))}catch(e){console.warn(e.message);wb=new E.Workbook;try{await wb.xlsx.load(await tidy(buf,true))}catch{throw new Say('تعذّر قراءة تنسيق ملف Excel. احفظه من جديد بصيغة xlsx ثم افتحه.')}}
+  const pages=[];let cut=false;const{h,r}=stage();
+  try{for(const ws of wb.worksheets){
+    if(ws.state!='visible')continue;const sh=book.Sheets[ws.name]||{};let R=0,C=0;
+    ws.eachRow((row,n)=>row.eachCell({includeEmpty:true},(c,k)=>{const b=c.border;if((c.value!=null&&c.value!=='')||(b&&(b.top||b.bottom||b.left||b.right))){R=Math.max(R,n);C=Math.max(C,k)}}));
+    const span={},skip=new Set;
+    for(const m of ws.model.merges||[]){const q=/^([A-Z]+)(\d+):([A-Z]+)(\d+)$/.exec(m);if(!q)continue;const a=colNo(q[1]),b=+q[2],c=colNo(q[3]),d=+q[4];if(b>R||a>C)continue;C=Math.max(C,Math.min(c,a+60));R=Math.max(R,Math.min(d,b+200));
+      span[b+','+a]=[d-b+1,c-a+1];for(let y=b;y<=d;y++)for(let x=a;x<=c;x++)if(y!=b||x!=a)skip.add(y+','+x)}
+    const pics=(ws.getImages?.()||[]).map(p=>{const m=wb.getImage(+p.imageId);return m?.buffer&&/^(png|jpe?g|gif)$/.test(m.extension)?{...p.range,m}:null}).filter(Boolean);
+    for(const p of pics){R=Math.max(R,Math.ceil(p.br?.nativeRow??p.tl.nativeRow+4)+1);C=Math.max(C,Math.ceil(p.br?.nativeCol??p.tl.nativeCol+2)+1)}
+    if(!R||!C)continue;if(R>3000||C>120){cut=true;R=Math.min(R,3000);C=Math.min(C,120)}
+    const def=ws.properties.defaultColWidth||8.43,cw=[],rh=[];
+    for(let k=1;k<=C;k++){const c=ws.getColumn(k);cw.push(c.hidden?0:Math.round((c.width||def)*7+5))}
+    for(let n=1;n<=R;n++){const o=ws.getRow(n);rh.push(o.hidden?0:Math.round((o.height||ws.properties.defaultRowHeight||15)*4/3))}
+    const tw=cw.reduce((a,b)=>a+b,0),rtl=!!ws.views?.[0]?.rightToLeft;
+    const el=document.createElement('div');el.style.cssText=BASE+`position:relative;box-sizing:border-box;padding:40px;direction:${rtl?'rtl':'ltr'}`;
+    const land=ws.pageSetup?.orientation=='landscape'||tw>1000,pw=Math.max(land?1123:794,tw+80);el.style.width=pw+'px';
+    const tb=document.createElement('table');tb.style.cssText=`border-collapse:collapse;table-layout:fixed;width:${tw}px;font-size:15px`;
+    const cg=document.createElement('colgroup');cw.forEach(w=>{const c=document.createElement('col');c.style.width=w+'px';cg.append(c)});tb.append(cg);
+    for(let n=1;n<=R;n++){if(!rh[n-1])continue;const tr=document.createElement('tr');tr.style.height=rh[n-1]+'px';
+      for(let k=1;k<=C;k++){if(skip.has(n+','+k))continue;const c=ws.getCell(n,k),v=sh[X.utils.encode_cell({r:n-1,c:k-1})],td=document.createElement('td'),s=td.style,sp=span[n+','+k];
+        if(sp){td.rowSpan=Math.min(sp[0],R-n+1);td.colSpan=Math.min(sp[1],C-k+1)}
+        const t=v?(v.w??(v.v==null?'':String(v.v))):'';td.textContent=t;const F=c.font||{},A=c.alignment||{},num=v&&(v.t=='n'||v.t=='d');
+        s.padding='0 3px';s.verticalAlign={top:'top',middle:'middle'}[A.vertical]||'bottom';
+        s.textAlign={left:'left',right:'right',center:'center',centerContinuous:'center',justify:'justify'}[A.horizontal]||(num?'right':v?.t=='b'?'center':/[\u0590-\u08ff]/.test(t)?'right':rtl&&!/[a-z]/i.test(t)?'right':'left');
+        if(/[\u0590-\u08ff]/.test(t))s.direction='rtl';else if(t)s.direction='ltr';
+        if(A.wrapText){s.whiteSpace='pre-wrap';s.overflowWrap='anywhere'}else{s.whiteSpace='pre';const nk=(s.direction=='ltr')==rtl?k-2:k,nx=nk<0?null:sh[X.utils.encode_cell({r:n-1,c:nk})];s.overflow=num||nx?.v!=null&&nx.v!==''?'hidden':'visible'}
+        if(F.bold)s.fontWeight='bold';if(F.italic)s.fontStyle='italic';if(F.underline)s.textDecoration='underline';if(F.size)s.fontSize=F.size*4/3+'px';if(F.name)s.fontFamily=`"${String(F.name).replace(/["\\;]/g,'')}",Arial,sans-serif`;
+        const fc=colour(F.color);if(fc)s.color=fc;if(c.fill?.type=='pattern'&&c.fill.pattern!='none'){const g=colour(c.fill.fgColor);if(g)s.background=g}
+        for(const e of['top','bottom','left','right']){const b=c.border?.[e];if(b?.style)s.setProperty('border-'+(rtl?{left:'right',right:'left'}[e]||e:e),({medium:'2px solid ',thick:'3px solid ',double:'3px double ',dotted:'1px dotted ',dashed:'1px dashed '}[b.style]||'1px solid ')+(colour(b.color)||'#000'))}
+        tr.append(td)}tb.append(tr)}
+    el.append(tb);r.append(el);
+    // Shrink text that would be cut off, so no figure loses digits when fonts differ from the original.
+    const tight=[...tb.querySelectorAll('td')].filter(t=>t.style.overflow=='hidden'&&t.textContent).map(t=>[t,t.clientWidth/t.scrollWidth,parseFloat(getComputedStyle(t).fontSize)]).filter(q=>q[1]<1&&q[1]>0);
+    for(const[t,k,z]of tight)t.style.fontSize=Math.max(5,z*k*.96)+'px';
+    const at=(a,v)=>{const i=Math.floor(v);return a.slice(0,i).reduce((p,q)=>p+q,0)+(a[i]||0)*(v-i)};
+    for(const p of pics){const u8=new Uint8Array(p.m.buffer);let q='';for(let i=0;i<u8.length;i+=8192)q+=String.fromCharCode(...u8.subarray(i,i+8192));
+      const im=document.createElement('img');im.src=`data:image/${p.m.extension=='jpg'?'jpeg':p.m.extension};base64,`+btoa(q);const x=at(cw,p.tl.col),y=at(rh,p.tl.row),w=p.ext?.width||at(cw,p.br.col)-x,hh=p.ext?.height||at(rh,p.br.row)-y;
+      im.style.cssText=`position:absolute;top:${40+y}px;${rtl?'right':'left'}:${40+x}px;width:${w}px;height:${hh}px`;el.append(im)}
+    await tick();pages.push(...await toPages(el,[],Math.round(land?pw/1.414:pw*1.414),el.scrollHeight>pw*(land?.7072:1.415)?boxed(el):null));el.remove();
+  }}finally{h.remove()}
+  if(!pages.length)throw new Say('ملف Excel فارغ.');
+  return{pages,flow:'Excel',cut};
+}
+// A long sheet: keep the page margins on every page by treating the content as the flowing area.
+function boxed(el){const a=document.createElement('div');a.style.position='relative';a.append(...el.childNodes);a.querySelectorAll('img').forEach(i=>{i.style.top=parseFloat(i.style.top)-40+'px';for(const k of['left','right'])if(i.style[k])i.style[k]=parseFloat(i.style[k])-40+'px'});el.append(a);return a}
+
+async function open(f){
+  if(!f)return;const ext=(f.name.split('.').pop()||'').toLowerCase();busy('جارٍ فتح الملف…');await tick();
+  try{
+    const m=new Uint8Array(await f.slice(0,4).arrayBuffer()),pdf=m[0]==37&&m[1]==80&&m[2]==68;let d;
+    if(pdf||ext=='pdf')d={...await readPdf(f),kind:'pdf'};
+    else if(ext=='docx'||/wordprocessingml/.test(f.type))d={...await readDocx(f),kind:'docx'};
+    else if(ext=='doc')throw new Say('هذا ملف Word قديم (doc). افتحه في Word واحفظه بصيغة docx أو PDF، ثم أضفه هنا.');
+    else if(['xlsx','xlsm','xls','csv'].includes(ext)||/spreadsheet|ms-excel/.test(f.type))d={...await readSheet(f,ext),kind:'sheet'};
+    else if(/^image\//.test(f.type)||/^(png|jpe?g|webp|gif|bmp|heic|avif)$/.test(ext))d={...await readImage(f),kind:'image'};
+    else throw new Say('هذا النوع غير مدعوم. اختر صورة أو PDF أو Word (docx) أو Excel.');
+    doc={...d,name:f.name.replace(/\.[^.]+$/,'')||'ملف'};items=[];hist=[];sel=null;zoom=1;
+    $('start').hidden=true;$('edit').hidden=false;$('name').textContent=f.name;$('png').hidden=doc.kind!='image';
+    $('note').hidden=!doc.flow;$('note').textContent=doc.flow?`يُحفظ ملف ${doc.flow} الموقّع بصيغة PDF، وقد يختلف شكل الصفحات قليلاً عن الأصل. راجعها قبل الإرسال.${doc.cut?' الملف كبير جداً، فعُرض جزء منه فقط.':''}`:'';
+    build();ui();scrollTo(0,0);busy('');
+  }catch(e){console.error(e);tell(e instanceof Say?e.message:e.message=='NET'?'تعذّر تحميل أداة القراءة. تحقق من الإنترنت وحاول مرة أخرى.':'تعذّر فتح هذا الملف.')}
+}
+
+/* ---------- pages ---------- */
+function build(){
+  io?.disconnect();$('stack').replaceChildren();
+  io=new IntersectionObserver(es=>es.forEach(e=>{const p=e.target.pg;p.vis=e.isIntersecting;if(p.vis)paint(p);else{p.el.querySelector('canvas')?.remove();p.at=0}}),{rootMargin:'900px 0px'});
+  doc.pages.forEach((p,i)=>{const d=p.el=document.createElement('div');d.className='pg';d.pg=p;d.style.aspectRatio=p.w+'/'+p.h;
+    if(doc.pages.length>1){const n=document.createElement('span');n.className='num';n.textContent=`${i+1} / ${doc.pages.length}`;d.append(n)}
+    d.addEventListener('pointerdown',e=>{if(!e.target.closest('.sig')&&sel){sel=null;ui()}});
+    $('stack').append(d)});
+  size();doc.pages.forEach(p=>io.observe(p.el));
+}
+function size(){const w=Math.min(860,$('pages').clientWidth-28);$('stack').style.width=w*zoom+'px';doc.pages.forEach(p=>p.vis&&paint(p))}
+async function paint(p){
+  const want=Math.min(p.el.clientWidth*Math.min(devicePixelRatio||1,2),2600);if(p.at>=want*.95&&p.at<=want*1.6)return;p.at=want;
+  try{const c=await raster(p,want);if(!p.vis||p.at!=want)return;p.el.querySelector('canvas')?.remove();p.el.prepend(c)}catch(e){console.error(e);p.at=0}
+}
+async function raster(p,w){let s=w/p.w;s=Math.min(s,Math.sqrt(16e6/(p.w*p.h)));const c=mk(p.w*s,p.h*s),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';await p.draw(x,s);return c}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>doc&&size(),200)});
+$('zi').onclick=()=>{zoom=Math.min(3,zoom+.5);size()};$('zo').onclick=()=>{zoom=Math.max(1,zoom-.5);size()};
+
+/* ---------- placed signatures ---------- */
+const save=()=>{hist.push(JSON.stringify(items));if(hist.length>60)hist.shift()};
+const sg=t=>used[t.sig];const used={};
+function pose(t){const p=doc.pages[t.p],g=sg(t),s=t.el.style;s.left=t.x*100+'%';s.top=t.y*100+'%';s.width=t.w*100+'%';s.aspectRatio=g.w+'/'+g.h;s.transform=`translate(-50%,-50%) rotate(${t.r}deg)`}
+function ui(){
+  document.querySelectorAll('.sig').forEach(e=>e.remove());
+  for(const t of items){const d=document.createElement('div');d.className='sig'+(t.id==sel?' on':'');d.tabIndex=0;d.setAttribute('role','img');d.setAttribute('aria-label','توقيع في الصفحة '+(t.p+1));
+    const im=new Image;im.src=sg(t).url;im.alt='';const a=document.createElement('i'),b=document.createElement('i');a.className='rs';b.className='ro';d.append(im,a,b);
+    Object.defineProperty(t,'el',{value:d,writable:true,enumerable:false,configurable:true});pose(t);d.onpointerdown=e=>grab(e,t);d.onkeydown=e=>keys(e,t);d.onfocus=()=>{if(sel!=t.id){sel=t.id;mark()}};doc.pages[t.p].el.append(d)}
+  mark();
+}
+function mark(){for(const t of items)t.el.classList.toggle('on',t.id==sel);
+  $('undo').disabled=!hist.length;$('acts').hidden=!sel;$('lib').hidden=!!sel;$('all').hidden=!doc||doc.pages.length<2;
+  $('hint').textContent=sel?'اسحب التوقيع لتحريكه، واسحب الدائرة الصفراء لتكبيره والبيضاء لتدويره.':sigs.length?'اضغط على التوقيع لوضعه في الصفحة الظاهرة أمامك.':'أضف صورة توقيعك أو ختمك أولاً.'}
+function grab(e,t){
+  e.preventDefault();e.stopPropagation();if(sel!=t.id){sel=t.id;mark()}
+  const d=t.el,mode=e.target.className=='rs'?'s':e.target.className=='ro'?'r':'m',R=doc.pages[t.p].el.getBoundingClientRect(),o={...t},before=JSON.stringify(items);
+  const cx=R.left+t.x*R.width,cy=R.top+t.y*R.height,d0=Math.hypot(e.clientX-cx,e.clientY-cy);let moved=false;d.setPointerCapture(e.pointerId);
+  d.onpointermove=v=>{if(v.pointerId!=e.pointerId)return;const dx=v.clientX-e.clientX,dy=v.clientY-e.clientY;if(!moved&&Math.hypot(dx,dy)<3)return;moved=true;
+    if(mode=='m'){t.x=lim(o.x+dx/R.width);t.y=lim(o.y+dy/R.height)}
+    else if(mode=='s')t.w=Math.min(1.2,Math.max(.03,o.w*Math.hypot(v.clientX-cx,v.clientY-cy)/d0));
+    else{let a=Math.atan2(v.clientY-cy,v.clientX-cx)*180/Math.PI+90;a=((a+540)%360)-180;for(const q of[-180,-90,0,90,180])if(Math.abs(a-q)<4)a=q;t.r=a}pose(t)};
+  d.onpointerup=d.onpointercancel=()=>{d.onpointermove=d.onpointerup=d.onpointercancel=null;if(moved){hist.push(before);mark()}};
+}
+const lim=v=>Math.min(1,Math.max(0,v));
+function keys(e,t){const k=e.key,s=e.shiftKey?.03:.005;let f={ArrowLeft:()=>t.x=lim(t.x-s),ArrowRight:()=>t.x=lim(t.x+s),ArrowUp:()=>t.y=lim(t.y-s),ArrowDown:()=>t.y=lim(t.y+s),'+':()=>t.w=Math.min(1.2,t.w*1.05),'=':()=>t.w=Math.min(1.2,t.w*1.05),'-':()=>t.w=Math.max(.03,t.w/1.05)}[k];
+  if(k=='Delete'||k=='Backspace'){e.preventDefault();return $('del').click()}if(f){e.preventDefault();save();f();pose(t);mark()}}
+const cur=()=>items.find(t=>t.id==sel);
+function place(g){
+  let best=0,area=-1,mid=0.5;const top=$('bar').offsetHeight,bot=innerHeight-$('tray').offsetHeight;
+  doc.pages.forEach((p,i)=>{const r=p.el.getBoundingClientRect(),a=Math.max(r.top,top),b=Math.min(r.bottom,bot);if(b-a>area){area=b-a;best=i;mid=lim(((a+b)/2-r.top)/r.height)}});
+  const P=doc.pages[best],R=P.el.getBoundingClientRect(),vx=lim((innerWidth/2-R.left)/R.width);used[g.id]=g;
+  save();const w=Math.min(.32,.25*P.h/P.w*g.w/g.h),t={id:nid++,p:best,sig:g.id,x:vx,y:mid,w,r:0};items.push(t);sel=t.id;ui();
+}
+$('undo').onclick=()=>{items=JSON.parse(hist.pop());if(!cur())sel=null;ui()};
+$('del').onclick=()=>{save();items=items.filter(t=>t.id!=sel);sel=null;ui()};
+$('ok').onclick=()=>{sel=null;ui()};
+$('dup').onclick=()=>{const t=cur();save();const n={...t,id:nid++,x:lim(t.x+.06),y:lim(t.y+.05)};items.push(n);sel=n.id;ui()};
+$('all').onclick=()=>{const t=cur();save();doc.pages.forEach((_,i)=>{if(i!=t.p)items.push({...t,id:nid++,p:i})});sel=null;ui();$('hint').textContent='وُضع التوقيع في نفس المكان على كل الصفحات.'};
+
+/* ---------- saved signatures ---------- */
+const KEY='sign-tool-sigs-v1';
+try{sigs=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(sigs))}catch{}};
+function lib(){
+  const L=$('lib');L.replaceChildren();
+  const a=document.createElement('button');a.id='add';a.className=sigs.length?'':'main';a.textContent='إضافة توقيع';a.onclick=ask;L.append(a);
+  sigs.forEach(g=>{const d=document.createElement('div');d.className='th';const b=document.createElement('button');b.setAttribute('aria-label','ضع هذا التوقيع');const i=new Image;i.src=g.url;i.alt='';b.append(i);b.onclick=()=>place(g);
+    const x=document.createElement('button');x.className='x';x.textContent='×';x.setAttribute('aria-label','حذف التوقيع المحفوظ');x.onclick=()=>{sigs=sigs.filter(q=>q!=g);keep();lib();mark()};d.append(b,x);L.append(d)});
+}
+let raw=null,out=null,clear=false,drawn=false;
+function ask(){raw=out=null;$('pick').hidden=false;$('tune').hidden=true;mode(false);$('dlg').showModal()}
+function mode(d){for(const i of['pad','wipe','done'])$(i).hidden=!d;for(const i of['tip','imgl','draw'])$(i).hidden=d}
+$('cancel').onclick=()=>$('dlg').close();
+$('draw').onclick=()=>{mode(true);const p=$('pad'),k=2;p.width=p.clientWidth*k;p.height=p.clientHeight*k;drawn=false;$('done').disabled=true;const x=p.getContext('2d');x.lineCap=x.lineJoin='round';x.strokeStyle=x.fillStyle='#12207a'};
+{const p=$('pad');let l=null;const at=e=>{const r=p.getBoundingClientRect(),b=p.clientLeft;return[(e.clientX-r.left-b)*p.width/p.clientWidth,(e.clientY-r.top-b)*p.height/p.clientHeight]};
+ p.onpointerdown=e=>{e.preventDefault();p.setPointerCapture(e.pointerId);l=[at(e)]};
+ p.onpointermove=e=>{if(!l)return;const x=p.getContext('2d');for(const v of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e]){const n=at(v),a=l[l.length-1],m=[(a[0]+n[0])/2,(a[1]+n[1])/2],s=l.m||a;x.lineWidth=5.5;x.beginPath();x.moveTo(...s);x.quadraticCurveTo(...a,...m);x.stroke();l.push(n);l.m=m}drawn=true;$('done').disabled=false};
+ p.onpointerup=p.onpointercancel=()=>l=null}
+$('wipe').onclick=()=>$('draw').onclick();
+$('done').onclick=()=>{const g=pack($('pad'));if(g)finish(g)};
+$('simg').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f);
+  try{const i=await loadImg(u),s=Math.min(1,1100/Math.max(i.naturalWidth,i.naturalHeight));raw=mk(i.naturalWidth*s,i.naturalHeight*s);const x=raw.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(i,0,0,raw.width,raw.height);
+    const d=x.getImageData(0,0,raw.width,raw.height).data;let n=0;for(let k=3;k<d.length;k+=4)if(d[k]<20)n++;clear=n>d.length/4*.05;
+    $('rm').checked=!clear;$('str').value=45;$('pick').hidden=true;$('tune').hidden=false;tune()}
+  catch(er){$('dlg').close();tell(er instanceof Say?er.message:'تعذّر فتح هذه الصورة.')}finally{URL.revokeObjectURL(u)}};
+function tune(){
+  $('strl').hidden=!$('rm').checked;const w=raw.width,h=raw.height;out=mk(w,h);const x=out.getContext('2d');x.drawImage(raw,0,0);
+  if($('rm').checked){
+    // Compare each pixel with the brightness of the paper around it, so shadows in a photo drop out too.
+    const I=x.getImageData(0,0,w,h),d=I.data,B=Math.max(24,Math.round(Math.max(w,h)/14)),gw=Math.ceil(w/B),gh=Math.ceil(h/B),G=new Float32Array(gw*gh);
+    const low=k=>Math.min(d[k],d[k+1],d[k+2]);
+    for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const v=[];for(let y=j*B;y<Math.min(h,j*B+B);y+=3)for(let q=i*B;q<Math.min(w,i*B+B);q+=3)v.push(low((y*w+q)*4));v.sort((a,b)=>a-b);G[j*gw+i]=v[Math.floor(v.length*.85)]}
+    const M=G.map((_,n)=>{const i=n%gw,j=(n/gw)|0;let m=1;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const u=i+a,v=j+b;if(u>=0&&v>=0&&u<gw&&v<gh)m=Math.max(m,G[v*gw+u])}return m});
+    const T=.98-$('str').value/100*.5;
+    for(let y=0;y<h;y++){const fy=Math.max(0,Math.min(gh-1,y/B-.5)),j=fy|0,j2=Math.min(gh-1,j+1),ty=fy-j;for(let q=0;q<w;q++){const fx=Math.max(0,Math.min(gw-1,q/B-.5)),i=fx|0,i2=Math.min(gw-1,i+1),tx=fx-i,bg=(M[j*gw+i]*(1-tx)+M[j*gw+i2]*tx)*(1-ty)+(M[j2*gw+i]*(1-tx)+M[j2*gw+i2]*tx)*ty,k=(y*w+q)*4,a=Math.max(0,Math.min(1,(T-low(k)/bg)/.18));d[k+3]*=a}}
+    x.putImageData(I,0,0)}
+  const g=trim(out),v=$('view'),r=v.getBoundingClientRect();v.width=r.width*2;v.height=r.height*2;const c=v.getContext('2d');$('use').disabled=!g;
+  if(g){const s=Math.min((v.width-40)/g.width,(v.height-40)/g.height);c.imageSmoothingQuality='high';c.drawImage(g,(v.width-g.width*s)/2,(v.height-g.height*s)/2,g.width*s,g.height*s)}
+}
+$('rm').onchange=$('str').oninput=tune;
+function trim(c){const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data,rows=new Uint32Array(h),cols=new Uint32Array(w);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>60){rows[y]++;cols[x]++}
+  const a=rows.findIndex(v=>v>1),b=rows.findLastIndex(v=>v>1),l=cols.findIndex(v=>v>1),r=cols.findLastIndex(v=>v>1);if(a<0||l<0||b-a<3&&r-l<3)return null;
+  const o=mk(r-l+9,b-a+9);o.getContext('2d').drawImage(c,l-4,a-4,o.width,o.height,0,0,o.width,o.height);return o}
+function pack(c){let t=trim(c);if(!t)return null;const s=Math.min(1,900/Math.max(t.width,t.height));if(s<1){const o=mk(t.width*s,t.height*s),x=o.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(t,0,0,o.width,o.height);t=o}return{id:'s'+Date.now(),url:t.toDataURL('image/png'),w:t.width,h:t.height}}
+$('use').onclick=()=>{const g=pack(out);if(g)finish(g)};
+function finish(g){sigs.unshift(g);sigs=sigs.slice(0,8);keep();$('dlg').close();lib();place(g)}
+
+/* ---------- export ---------- */
+let dl=null;const dlp=window.claude?.use?.('downloads').then(d=>dl=d).catch(()=>{});
+async function give(name,blob){
+  if(!dl&&dlp)await Promise.race([dlp,new Promise(q=>setTimeout(q,5000))]);
+  if(dl){try{await dl.save({filename:name,data:blob});busy('')}catch(e){if(e.code=='declined')return busy('');console.error(e);tell(e.code=='rate_limited'?'انتظر لحظة ثم اضغط تنزيل مرة أخرى.':e.code=='too_large'?'حجم الملف كبير على هذا التطبيق. افتح الموقع من المتصفح.':'تعذّر الحفظ من داخل التطبيق. افتح الموقع من متصفح الجهاز ثم نزّل الملف.')}return}
+  // On phones the share sheet saves to Files, and it needs a fresh tap once the file is ready.
+  const file=new File([blob],name,{type:blob.type});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})){
+    busy('الملف الموقّع جاهز');const b=$('mb');b.hidden=false;b.textContent='حفظ أو مشاركة';
+    b.onclick=async()=>{try{await navigator.share({files:[file]})}catch(e){if(e.name!='AbortError'){busy('');const l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download=name;l.click()}}busy('');b.textContent='حسناً';b.onclick=()=>busy('')};return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  if(window.claude)tell('إذا لم يبدأ التنزيل، فافتح الموقع من متصفح الجهاز وأنت مسجّل الدخول.');else busy('');
+}
+async function stamp(p,i,w){const c=await raster(p,w),x=c.getContext('2d');for(const t of items.filter(t=>t.p==i)){const g=sg(t),im=await loadImg(g.url),W=t.w*c.width,H=W*g.h/g.w;x.save();x.translate(t.x*c.width,t.y*c.height);x.rotate(t.r*Math.PI/180);x.drawImage(im,-W/2,-H/2,W,H);x.restore()}return c}
+async function makePdf(){
+  const L=await need('pdflib');
+  if(doc.bytes)try{
+    const d=await L.PDFDocument.load(doc.bytes),ps=d.getPages(),emb={};
+    for(const t of items){const p=doc.pages[t.p],g=sg(t),im=emb[g.id]??=await d.embedPng(g.url),W=t.w*p.w,H=W*g.h/g.w,a=t.r*Math.PI/180,ox=-W/2,oy=H/2;
+      const vx=t.x*p.w+ox*Math.cos(a)-oy*Math.sin(a),vy=t.y*p.h+ox*Math.sin(a)+oy*Math.cos(a),[X,Y]=p.vp.convertToPdfPoint(vx,vy);
+      ps[t.p].drawImage(im,{x:X,y:Y,width:W,height:H,rotate:L.degrees(p.rot-t.r)})}
+    return new Blob([await d.save()],{type:'application/pdf'});
+  }catch(e){console.warn('raster fallback',e)}
+  const d=await L.PDFDocument.create();
+  for(let i=0;i<doc.pages.length;i++){busy(`جارٍ تجهيز الصفحة ${i+1} من ${doc.pages.length}…`);const p=doc.pages[i],k=doc.kind=='image'?595.28/Math.min(p.w,p.h*1.0):doc.kind=='pdf'?1:.75;
+    const c=await stamp(p,i,doc.kind=='image'?Math.min(p.w,3200):p.w*(doc.kind=='pdf'?2.6:2)),im=await d.embedJpg(await(await blobOf(c,'image/jpeg',.93)).arrayBuffer());d.addPage([p.w*k,p.h*k]).drawImage(im,{x:0,y:0,width:p.w*k,height:p.h*k});c.width=1}
+  return new Blob([await d.save()],{type:'application/pdf'});
+}
+const out2=(fn,ext)=>async()=>{if(!items.length){$('hint').textContent='لم تضع أي توقيع بعد. ضع التوقيع ثم نزّل الملف.';return}
+  sel=null;ui();busy('جارٍ تجهيز الملف…');await tick();try{await give(doc.name+' - موقع.'+ext,await fn())}catch(e){console.error(e);tell('تعذّر تجهيز الملف. جرّب مرة أخرى.')}};
+$('pdf').onclick=out2(makePdf,'pdf');
+$('png').onclick=out2(async()=>blobOf(await stamp(doc.pages[0],0,doc.pages[0].w),'image/png'),'png');
+
+$('file').onchange=e=>{const f=e.target.files[0];e.target.value='';open(f)};
+addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('over')});
+addEventListener('dragleave',()=>document.body.classList.remove('over'));
+addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('over');open(e.dataTransfer.files[0])});
+lib();
+}
+</script></body></html>
