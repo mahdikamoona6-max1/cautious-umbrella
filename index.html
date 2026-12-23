@@ -93,7 +93,7 @@ input[type=file]:focus-visible+*{outline:3px solid var(--act);outline-offset:3px
  <div id="pages"><div id="stack"></div></div>
  <div id="tray"><div>
   <p id="hint"></p>
-  <div id="acts" hidden><button id="dup">نسخة ثانية</button><button id="all">على كل الصفحات</button><button id="del">حذف</button><button id="ok">تم</button></div>
+  <div id="acts" hidden><button id="fix" class="main">ثخن ووضوح الخط</button><button id="dup">نسخة ثانية</button><button id="all">على كل الصفحات</button><button id="del">حذف</button><button id="ok">تم</button></div>
   <div id="lib"></div>
  </div></div>
 </section>
@@ -119,7 +119,7 @@ dialog h2{margin:0 0 14px;font-size:22px;line-height:1.3}
  </div>
  <div id="tune" hidden>
   <canvas id="view" aria-label="معاينة التوقيع"></canvas>
-  <label class="chk"><input type="checkbox" id="rm" checked>إزالة خلفية الورقة</label>
+  <label class="chk" id="rml"><input type="checkbox" id="rm" checked>إزالة خلفية الورقة</label>
   <label id="strl">درجة الإزالة<input type="range" id="str" min="0" max="100" value="45"></label>
   <div id="inkl"><label>ثخن الخط<input type="range" id="thick" min="0" max="100" value="25"></label>
   <label>وضوح الحبر<input type="range" id="dark" min="0" max="100" value="45"></label></div>
@@ -393,8 +393,8 @@ function lib(){
   sigs.forEach(g=>{const d=document.createElement('div');d.className='th';const b=document.createElement('button');b.setAttribute('aria-label','ضع هذا التوقيع');const i=new Image;i.src=g.url;i.alt='';b.append(i);b.onclick=()=>place(g);
     const x=document.createElement('button');x.className='x';x.textContent='×';x.setAttribute('aria-label','حذف التوقيع المحفوظ');x.onclick=()=>{sigs=sigs.filter(q=>q!=g);keep();lib();mark()};d.append(b,x);L.append(d)});
 }
-let raw=null,out=null,clear=false,drawn=false;
-function ask(){raw=out=null;$('pick').hidden=false;$('tune').hidden=true;mode(false);$('dlg').showModal()}
+let editing=null,raw=null,out=null,clear=false,drawn=false;
+function ask(){editing=null;$('dt').textContent='إضافة توقيع أو ختم';$('rml').hidden=false;raw=out=null;$('pick').hidden=false;$('tune').hidden=true;mode(false);$('dlg').showModal()}
 function mode(d){for(const i of['pad','wipe','done'])$(i).hidden=!d;for(const i of['tip','imgl','draw'])$(i).hidden=d}
 $('cancel').onclick=()=>$('dlg').close();
 $('draw').onclick=()=>{mode(true);const p=$('pad'),k=2;p.width=p.clientWidth*k;p.height=p.clientHeight*k;drawn=false;$('done').disabled=true;const x=p.getContext('2d');x.lineCap=x.lineJoin='round';x.strokeStyle=x.fillStyle='#12207a'};
@@ -440,7 +440,11 @@ function trim(c){const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,
   const a=rows.findIndex(v=>v>1),b=rows.findLastIndex(v=>v>1),l=cols.findIndex(v=>v>1),r=cols.findLastIndex(v=>v>1);if(a<0||l<0||b-a<3&&r-l<3)return null;
   const o=mk(r-l+9,b-a+9);o.getContext('2d').drawImage(c,l-4,a-4,o.width,o.height,0,0,o.width,o.height);return o}
 function pack(c){let t=trim(c);if(!t)return null;const s=Math.min(1,900/Math.max(t.width,t.height));if(s<1){const o=mk(t.width*s,t.height*s),x=o.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(t,0,0,o.width,o.height);t=o}return{id:'s'+Date.now(),url:t.toDataURL('image/png'),w:t.width,h:t.height}}
-$('use').onclick=()=>{const g=pack(out);if(g)finish(g)};
+$('use').onclick=()=>{const g=pack(out);if(!g)return;if(!editing)return finish(g);
+  save();used[g.id]=g;for(const t of items)if(t.sig==editing.id)t.sig=g.id;const i=sigs.findIndex(q=>q.id==editing.id);if(i>=0){sigs[i]=g;keep()}editing=null;$('dlg').close();lib();ui()};
+// Adjust a signature that is already on the page, wherever it is used.
+$('fix').onclick=async()=>{const g=sg(cur()),im=await loadImg(g.url),p=Math.ceil(Math.max(g.w,g.h)*.04);editing=g;raw=mk(g.w+2*p,g.h+2*p);raw.getContext('2d').drawImage(im,p,p);clear=true;
+  $('rm').checked=false;$('rml').hidden=true;$('thick').value=$('dark').value=0;$('dt').textContent='ثخن ووضوح الخط';$('pick').hidden=true;$('tune').hidden=false;$('dlg').showModal();tune()};
 function finish(g){sigs.unshift(g);sigs=sigs.slice(0,8);keep();$('dlg').close();lib();place(g)}
 
 /* ---------- export ---------- */
