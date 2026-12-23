@@ -106,7 +106,7 @@ dialog h2{margin:0 0 14px;font-size:22px;line-height:1.3}
 #view,#pad{display:block;width:100%;height:210px;background:#fff;border:2px dashed #8ea2f2;border-radius:10px}
 #pad{touch-action:none;cursor:crosshair}
 .chk{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:8px}.chk input{width:22px;height:22px;accent-color:#2447d6}
-#str{width:100%;height:36px;accent-color:#2447d6}
+#tune input[type=range]{display:block;width:100%;height:36px;accent-color:#2447d6}
 #msg{position:fixed;inset:0;z-index:60;background:#0b1444d9;color:#fff;display:grid;place-items:center;text-align:center;padding:24px;font-size:19px}
 #msg button{margin-top:16px}
 </style>
@@ -121,6 +121,8 @@ dialog h2{margin:0 0 14px;font-size:22px;line-height:1.3}
   <canvas id="view" aria-label="معاينة التوقيع"></canvas>
   <label class="chk"><input type="checkbox" id="rm" checked>إزالة خلفية الورقة</label>
   <label id="strl">درجة الإزالة<input type="range" id="str" min="0" max="100" value="45"></label>
+  <div id="inkl"><label>ثخن الخط<input type="range" id="thick" min="0" max="100" value="25"></label>
+  <label>وضوح الحبر<input type="range" id="dark" min="0" max="100" value="45"></label></div>
   <div class="row"><button id="use" class="main">استخدم التوقيع</button></div>
  </div>
  <div class="row"><button id="cancel">إلغاء</button></div>
@@ -405,7 +407,7 @@ $('done').onclick=()=>{const g=pack($('pad'));if(g)finish(g)};
 $('simg').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f);
   try{const i=await loadImg(u),s=Math.min(1,1100/Math.max(i.naturalWidth,i.naturalHeight));raw=mk(i.naturalWidth*s,i.naturalHeight*s);const x=raw.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(i,0,0,raw.width,raw.height);
     const d=x.getImageData(0,0,raw.width,raw.height).data;let n=0;for(let k=3;k<d.length;k+=4)if(d[k]<20)n++;clear=n>d.length/4*.05;
-    $('rm').checked=!clear;$('str').value=45;$('pick').hidden=true;$('tune').hidden=false;tune()}
+    $('rm').checked=!clear;$('str').value=45;$('thick').value=25;$('dark').value=45;$('pick').hidden=true;$('tune').hidden=false;tune()}
   catch(er){$('dlg').close();tell(er instanceof Say?er.message:'تعذّر فتح هذه الصورة.')}finally{URL.revokeObjectURL(u)}};
 function tune(){
   $('strl').hidden=!$('rm').checked;const w=raw.width,h=raw.height;out=mk(w,h);const x=out.getContext('2d');x.drawImage(raw,0,0);
@@ -418,10 +420,21 @@ function tune(){
     const T=.98-$('str').value/100*.5;
     for(let y=0;y<h;y++){const fy=Math.max(0,Math.min(gh-1,y/B-.5)),j=fy|0,j2=Math.min(gh-1,j+1),ty=fy-j;for(let q=0;q<w;q++){const fx=Math.max(0,Math.min(gw-1,q/B-.5)),i=fx|0,i2=Math.min(gw-1,i+1),tx=fx-i,bg=(M[j*gw+i]*(1-tx)+M[j*gw+i2]*tx)*(1-ty)+(M[j2*gw+i]*(1-tx)+M[j2*gw+i2]*tx)*ty,k=(y*w+q)*4,a=Math.max(0,Math.min(1,(T-low(k)/bg)/.18));d[k+3]*=a}}
     x.putImageData(I,0,0)}
+  $('inkl').hidden=!$('rm').checked&&!clear;if(!$('inkl').hidden)ink(x,w,h);
   const g=trim(out),v=$('view'),r=v.getBoundingClientRect();v.width=r.width*2;v.height=r.height*2;const c=v.getContext('2d');$('use').disabled=!g;
   if(g){const s=Math.min((v.width-40)/g.width,(v.height-40)/g.height);c.imageSmoothingQuality='high';c.drawImage(g,(v.width-g.width*s)/2,(v.height-g.height*s)/2,g.width*s,g.height*s)}
 }
-$('rm').onchange=$('str').oninput=tune;
+let wait=0;const soon=()=>{if(!wait)wait=requestAnimationFrame(()=>{wait=0;if(raw)tune()})};
+$('rm').onchange=$('str').oninput=$('thick').oninput=$('dark').oninput=soon;
+// Darken the ink and fill its faint edges, then widen every stroke with a soft round brush.
+function ink(x,w,h){
+  const k=$('dark').value/100,R=$('thick').value/100*Math.max(w,h)/130,I=x.getImageData(0,0,w,h),d=I.data;
+  if(k)for(let i=0;i<d.length;i+=4)if(d[i+3]){const m=1-k*.75,g=(d[i]+d[i+1]+d[i+2])/3,c=1+k*2.2;for(let q=0;q<3;q++)d[i+q]=(g+(d[i+q]-g)*c)*m;d[i+3]=Math.min(255,d[i+3]*(1+k*2.2))}
+  if(R>.2){const s=new Uint8ClampedArray(d),B=[],n=Math.ceil(R);for(let b=-n;b<=n;b++)for(let a=-n;a<=n;a++){const v=Math.min(1,R+.5-Math.hypot(a,b));if((a||b)&&v>0)B.push([a,b,v])}
+    for(let y=0;y<h;y++)for(let q=0;q<w;q++){const i=(y*w+q)*4,A=s[i+3];if(A<70)continue;
+      if(q&&y&&q<w-1&&y<h-1&&s[i-1]>250&&s[i+7]>250&&s[i-w*4+3]>250&&s[i+w*4+3]>250)continue;
+      for(const[a,b,v]of B){const u=q+a,t=y+b;if(u<0||t<0||u>=w||t>=h)continue;const o=(t*w+u)*4,z=A*v;if(z>d[o+3]){d[o]=s[i];d[o+1]=s[i+1];d[o+2]=s[i+2];d[o+3]=z}}}}
+  x.putImageData(I,0,0)}
 function trim(c){const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data,rows=new Uint32Array(h),cols=new Uint32Array(w);
   for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>60){rows[y]++;cols[x]++}
   const a=rows.findIndex(v=>v>1),b=rows.findLastIndex(v=>v>1),l=cols.findIndex(v=>v>1),r=cols.findLastIndex(v=>v>1);if(a<0||l<0||b-a<3&&r-l<3)return null;
